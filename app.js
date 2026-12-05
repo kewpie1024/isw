@@ -136,6 +136,98 @@
     }
   };
 
+  const CANTONESE_SLANG_PRAISES = [
+    '🔥 CLS，你真係好 L 叻！呢題啲關鍵字同重點一字不漏，Professor 睇到都呆咗！',
+    '🤩 痴線！咁快手又秒殺咗，你個腦直頭裝咗 ISW 人肉字典外掛！',
+    '🚀 世一呀大佬！今鋪直頭滿分示範級，Exam 實食無黐牙！',
+    '💅 屈機到爆！呢啲陰濕混淆位你都一 Take 過，服到五體投地！',
+    '⚡ 咪玩啦你咁勁得唔得㗎！英文精準到好似外國教授親筆寫咁！',
+    '👑 Firm 到無朋友！連啲細節順位都紋絲不動，今日溫書戰鬥力 10000 分！',
+    '🥳 大癲！呢個 Concept 你已經打通任督二脈，考場出親都係送分題！',
+    '🏆 頂流學霸模式 ON！寫得又準又快，今晚記住獎勵自己飲杯最愛嘅嘢飲！',
+    '🌟 唔係講笑，呢下真係勁到離地！請受教練我一拜！',
+    '💖 卡比同埋比卡超都幫你舉牌畀 10 分！Keep 住呢個勢，高分穩陣到極！',
+    '🎯 準到好似開咗 Auto-aim 咁！每一隻得分字眼都踩到正一正！',
+    '🫡 勁到傻咗！原本最難背嗰啲位都畀你 KO 埋，Exam Ready 實至名歸！',
+    '💥 爆晒燈呀喂！咁短時間記憶力升呢升到上天花板，真心好嘢！',
+    '🎉 靚仔／靚女到暈！完全冇中陷阱，呢鋪真係贏晒成班同學！',
+    '🦄 稀有級神操作！背到滾瓜爛熟仲要寫得極有條理，你今日係咪食咗聰明豆？',
+    '🧠 超級大腦啟動成功！呢段英文順暢到可以直印落 Marking Scheme！'
+  ];
+
+  let recentPraiseIndexes = [];
+  function getFreshCantonesePraise() {
+    const pool = CANTONESE_SLANG_PRAISES
+      .map((_, i) => i)
+      .filter((i) => !recentPraiseIndexes.includes(i));
+    const candidates = pool.length ? pool : CANTONESE_SLANG_PRAISES.map((_, i) => i);
+    const chosen = candidates[Math.floor(Math.random() * candidates.length)];
+    recentPraiseIndexes.push(chosen);
+    if (recentPraiseIndexes.length > 6) recentPraiseIndexes.shift();
+    return CANTONESE_SLANG_PRAISES[chosen];
+  }
+
+  // Strict-syllabus Vocabulary & Core Short Sentences extracted strictly from L3–L6, Supp L6, L7–L8 & L10 notes
+  const VOCAB_BANK = [
+    // --- Hard / Essential Vocabulary Terms ---
+    { id: 'v-m1-01', moduleId: 'module1', lecture: 'L3', kind: 'vocab', en: 'Belief', zh: '信念（比個人意見或偏好更強烈穩固的觀念）' },
+    { id: 'v-m1-02', moduleId: 'module1', lecture: 'L3', kind: 'vocab', en: 'Accountability', zh: '問責性／專業交代責任' },
+    { id: 'v-m1-03', moduleId: 'module1', lecture: 'L3', kind: 'vocab', en: 'Pro bono service', zh: '無償專業義務服務', aliases: ['pro bono'] },
+    { id: 'v-m1-04', moduleId: 'module1', lecture: 'L4', kind: 'vocab', en: 'Adjudication', zh: '裁決／紀律違規研訊的依據（basis for adjudication）', aliases: ['basis for adjudication'] },
+    { id: 'v-m1-05', moduleId: 'module1', lecture: 'L4', kind: 'vocab', en: 'Institutional affiliation', zh: '機構職員身份／受僱機構連繫' },
+    { id: 'v-m1-06', moduleId: 'module1', lecture: 'L5', kind: 'vocab', en: 'Individualization', zh: '個別化原則（承認並理解每位案主的獨特特質）' },
+    { id: 'v-m1-07', moduleId: 'module1', lecture: 'L5', kind: 'vocab', en: 'Purposeful Expression of Feelings', zh: '有目的地表達感受（容許案主自由流露情感）' },
+    { id: 'v-m1-08', moduleId: 'module1', lecture: 'L5', kind: 'vocab', en: 'Controlled Emotional Involvement', zh: '有控制的情緒投入（敏感度、理解與溫暖專業回應）' },
+    { id: 'v-m1-09', moduleId: 'module1', lecture: 'L5', kind: 'vocab', en: 'Nonjudgemental attitude', zh: '非批判態度（不判定有罪或責備，但客觀評估行為）', aliases: ['nonjudgemental'] },
+    { id: 'v-m1-10', moduleId: 'module1', lecture: 'L5', kind: 'vocab', en: 'Unrealistic reassurances', zh: '不切實際的安慰（表達感受三大阻礙之一）' },
+    { id: 'v-m1-11', moduleId: 'module1', lecture: 'L5', kind: 'vocab', en: 'Overidentification', zh: '過度認同（接納原則八大障礙之一）' },
+    { id: 'v-m1-12', moduleId: 'module1', lecture: 'L5', kind: 'vocab', en: 'Entrusted secret', zh: '託付秘密（事前明示或暗示不外洩協議下透露的秘密）', aliases: ['the entrusted secret'] },
+    { id: 'v-m1-13', moduleId: 'module1', lecture: 'L5', kind: 'vocab', en: 'The promised secret', zh: '承諾秘密（聽完秘密「之後」才承諾不告訴他人）', aliases: ['promised secret'] },
+    { id: 'v-m1-14', moduleId: 'module1', lecture: 'L5', kind: 'vocab', en: 'Principle of preponderant right', zh: '優勢權利原則（機構或公眾較高權利凌駕案主保密）' },
+    { id: 'v-m1-15', moduleId: 'module1', lecture: 'L6', kind: 'vocab', en: 'De-individualization', zh: '去個人化（視問題源於社會結構而非單純責怪個人）' },
+    { id: 'v-m1-16', moduleId: 'module1', lecture: 'L6', kind: 'vocab', en: 'Emancipatory practice', zh: '解放式社會工作實務（回應不公及結構性壓迫）' },
+    { id: 'v-m1-17', moduleId: 'module1', lecture: 'Supp L6', kind: 'vocab', en: 'Beneficence', zh: '行善／促進福祉（EPS 第 7 級）' },
+    { id: 'v-m1-18', moduleId: 'module1', lecture: 'Supp L6', kind: 'vocab', en: 'Fidelity', zh: '忠誠守信／履行承諾（EPS 第 5 級）' },
+    { id: 'v-m2-01', moduleId: 'module2', lecture: 'L7', kind: 'vocab', en: 'Equilibrium', zh: '系統平衡狀態（系統互動維持穩定或邁向新平衡）' },
+    { id: 'v-m2-02', moduleId: 'module2', lecture: 'L7', kind: 'vocab', en: 'Circular causality', zh: '循環因果（人與環境之間互相影響的來回因果）' },
+    { id: 'v-m2-03', moduleId: 'module2', lecture: 'L7', kind: 'vocab', en: 'Wholeness', zh: '系統整體性（系統內一部分改變會牽動其餘部分改變）' },
+    { id: 'v-m2-04', moduleId: 'module2', lecture: 'L7', kind: 'vocab', en: 'Adaptive fit', zh: '適應配對／適切度（人與環境的互動適應，消除責難）', aliases: ['goodness of fit', 'goodness-of-fit'] },
+    { id: 'v-m2-05', moduleId: 'module2', lecture: 'L8', kind: 'vocab', en: 'Closed systems', zh: '封閉系統（彼此缺乏互動與相互回饋的外部系統）' },
+    { id: 'v-m2-06', moduleId: 'module2', lecture: 'L8', kind: 'vocab', en: 'Powerlessness', zh: '無力感（長期面對壓迫與權力障礙衍生的消極退縮）' },
+    { id: 'v-m2-07', moduleId: 'module2', lecture: 'L8', kind: 'vocab', en: 'Victim Blaming', zh: '責怪受害者（將制度或結構不公歸咎於受壓迫個人）' },
+    { id: 'v-m2-08', moduleId: 'module2', lecture: 'L8', kind: 'vocab', en: 'Ethnocentrism', zh: '民族中心主義（Table 4.1 偏見態度之一：以己族為優越）' },
+    { id: 'v-m2-09', moduleId: 'module2', lecture: 'L8', kind: 'vocab', en: 'Ableism', zh: '能力歧視（對身體、心智或發展障礙人士的偏見歧視）' },
+    { id: 'v-m2-10', moduleId: 'module2', lecture: 'L8', kind: 'vocab', en: 'Conscientization', zh: '覺醒意識（喚醒群體辨識壓迫結構並共同行動）' },
+    { id: 'v-m3-01', moduleId: 'module3', lecture: 'L10', kind: 'vocab', en: 'Non-voluntary applicant', zh: '非自願求助者（受學校、老師或家人轉介而前來）', aliases: ['non voluntary'] },
+    { id: 'v-m3-02', moduleId: 'module3', lecture: 'L10', kind: 'vocab', en: 'Involuntary applicant', zh: '強制求助者（受法庭判令或感化官等公權力要求見社工）' },
+    { id: 'v-m3-03', moduleId: 'module3', lecture: 'L10', kind: 'vocab', en: 'Reciprocal obligations', zh: '互惠責任／雙方共同義務（契約的本質）' },
+    { id: 'v-m3-04', moduleId: 'module3', lecture: 'L10', kind: 'vocab', en: 'Social broker', zh: '社會經紀（評估需要、提供服務選擇並促進轉介）' },
+    { id: 'v-m3-05', moduleId: 'module3', lecture: 'L10', kind: 'vocab', en: 'Mediator', zh: '調解者（協助處於衝突中的雙方澄清觀點並尋求共識協議）' },
+    { id: 'v-m3-06', moduleId: 'module3', lecture: 'L10', kind: 'vocab', en: 'Advocate', zh: '倡導者（運用專業知識助案主陳述個案及爭取應有權益）' },
+    { id: 'v-m3-07', moduleId: 'module3', lecture: 'L10', kind: 'vocab', en: 'Ambivalence', zh: '矛盾心理（案主在改變與維持現狀之間搖擺的抗拒表現）' },
+    { id: 'v-m3-08', moduleId: 'module3', lecture: 'L10', kind: 'vocab', en: 'Ending in transition', zh: '過渡結束階段（將所學策略轉移至未來生活並完成三項結案任務）' },
+
+    // --- Core Exam Short Sentences ---
+    { id: 's-m1-01', moduleId: 'module1', lecture: 'L3', kind: 'sentence', en: 'Ethics are constructed norms of internal consistency.', zh: '倫理是建構出來、具內在一致性的行為規範。' },
+    { id: 's-m1-02', moduleId: 'module1', lecture: 'L3', kind: 'sentence', en: 'Ethical dilemmas occur when different values and principles spin around in a single issue.', zh: '當單一事件中涉及多個不同的價值觀與倫理原則互相衝突時，便會出現倫理兩難。' },
+    { id: 's-m1-03', moduleId: 'module1', lecture: 'L4', kind: 'sentence', en: 'A social worker must not use institutional affiliation to recruit clients for private practice without consent.', zh: '社工未經機構同意，絕不得利用機構職員身份招攬案主作私人執業。' },
+    { id: 's-m1-04', moduleId: 'module1', lecture: 'L5', kind: 'sentence', en: 'Acceptance does not mean approval of deviancy or antisocial behaviors.', zh: '接納並不等於贊同偏差、不道德或反社會行為。' },
+    { id: 's-m1-05', moduleId: 'module1', lecture: 'L5', kind: 'sentence', en: 'Too early or too much interpretation cuts off client expression and underestimates capacity to bear anxiety.', zh: '過早或過度詮釋會截斷案主表達，並低估案主承受焦慮的能力。' },
+    { id: 's-m1-06', moduleId: 'module1', lecture: 'L5', kind: 'sentence', en: 'Client self-determination is limited by decision-making capacity, civil law, moral law, and agency function.', zh: '案主自決受四項限制約束：作建設性決策的能力、民法、道德律及機構職能。' },
+    { id: 's-m1-07', moduleId: 'module1', lecture: 'L6', kind: 'sentence', en: 'Equality does not mean uniformity; equal value requires respecting unique individual needs.', zh: '平等並不等於劃一對待；同等價值需要尊重每個人獨特的需要。' },
+    { id: 's-m1-08', moduleId: 'module1', lecture: 'Supp L6', kind: 'sentence', en: 'In EPS, protection of life takes absolute precedence over confidentiality and autonomy.', zh: '在倫理原則篩選（EPS）中，保護生命絕對凌駕於保密原則與自主權之上。' },
+    { id: 's-m1-09', moduleId: 'module1', lecture: 'Supp L6', kind: 'sentence', en: 'Social workers should obtain consultation from supervisors and seek approval before key decisions.', zh: '社工在作出重要倫理決定前，應隨時諮詢督導並尋求批准。' },
+    { id: 's-m2-01', moduleId: 'module2', lecture: 'L7', kind: 'sentence', en: 'An individual problem can best be explained when looking at the difficulty in the environment.', zh: '唯有把個人困難放在其身處的環境中檢視，才能最準確地解釋個人問題。' },
+    { id: 's-m2-02', moduleId: 'module2', lecture: 'L7', kind: 'sentence', en: 'Whether something is a system, subsystem, or environment is relative depending on the focus.', zh: '某事物屬於系統、次系統抑或環境屬於相對概念，視乎分析焦點而定。' },
+    { id: 's-m2-03', moduleId: 'module2', lecture: 'L7', kind: 'sentence', en: 'Adaptive fit removes blame by viewing problems as transactional, so dysfunctional labels do not apply.', zh: '適應配對把問題視為互動結果從而消除責難，因此不採用「失功能」標籤。' },
+    { id: 's-m2-04', moduleId: 'module2', lecture: 'L8', kind: 'sentence', en: 'Generalist practice promotes human and social well-being across micro, mezzo, and macro levels.', zh: '全才社會工作實務在微觀、中觀及宏觀層面促進個人與社會福祉。' },
+    { id: 's-m2-05', moduleId: 'module2', lecture: 'L8', kind: 'sentence', en: 'Strengths-based empowerment works with clients as partners rather than doing things for them.', zh: '優勢充權取向強調與案主作為夥伴同行，而非代他們包辦做事。' },
+    { id: 's-m3-01', moduleId: 'module3', lecture: 'L10', kind: 'sentence', en: 'Immediate problems are the service user primary concern, while underlying problems perpetuate the issue.', zh: '即時問題是求助者最關切的困擾，而深層問題則是造成並延續該困擾的整體處境。' },
+    { id: 's-m3-02', moduleId: 'module3', lecture: 'L10', kind: 'sentence', en: 'Selection of alternative methods considers maximum feasibility, availability of resources, and intervention strategies.', zh: '選擇替代介入方法須考慮最大可行性、資源可及性及介入策略。' },
+    { id: 's-m3-03', moduleId: 'module3', lecture: 'L10', kind: 'sentence', en: 'Assessment spans across both the Beginning and Contracting stages of the helping process.', zh: '評估工作橫跨助人過程中的開始階段與立約階段。' },
+    { id: 's-m3-04', moduleId: 'module3', lecture: 'L10', kind: 'sentence', en: 'Termination must accomplish unfinished business, feelings about termination, and direction for the future.', zh: '結案必須完成三項任務：處理未竟事宜、處理離別感受及提供未來方向。' }
+  ];
+
   // ----------------------- Global State -----------------------
   let DATA = window.ISW_DATA || {};
   let timerIntervalId = null;
@@ -148,13 +240,16 @@
     sprintChecklist: { day1: false, day2: false, day3: false, day4: false, day5: false },
     bookmarks: [],
     notMasteredNotes: [],
+    vocabStats: { right: 0, wrongIds: [] },
     records: {}
   });
 
   let persisted = loadPersistedState();
+  if (!persisted.vocabStats) persisted.vocabStats = { right: 0, wrongIds: [] };
 
   const uiState = {
     notes: {
+      subMode: 'read', // 'read' | 'vocab'
       search: '',
       module: 'all',
       lecture: 'all',
@@ -162,9 +257,24 @@
       onlyBookmarks: false,
       onlyNotMastered: false,
       showAllZh: false,
-      zhOpenMap: {}
+      zhOpenMap: {},
+      vocab: {
+        dir: 'en2zh', // 'en2zh' | 'zh2en'
+        kindFilter: 'all', // 'all' | 'vocab' | 'sentence'
+        moduleFilter: 'all',
+        onlyWrong: false,
+        queue: [],
+        index: 0,
+        options: [],
+        selectedOptionIdx: null,
+        userInput: '',
+        hintShown: false,
+        result: null,
+        lastPraise: ''
+      }
     },
     short: {
+      sidebarCollapsed: false,
       selectedId: null,
       mode: 'guided', // 'guided' | 'exam'
       stage: 1,
@@ -177,10 +287,13 @@
       zhOpened: false,
       hintLevel: 0,
       stage1Result: null,
+      stage1Praise: '',
       stage2Text: '',
       stage2Result: null,
+      stage2Praise: '',
       stage3Text: '',
       stage3Result: null,
+      stage3Praise: '',
       modelMode: 'en' // 'en' | 'bilingual' | 'keywords' | 'structure'
     },
     long: {
@@ -600,6 +713,17 @@
         </div>
       </div>
 
+      <div class="card" style="padding:0.75rem 1.1rem">
+        <div class="builder-header-bar">
+          <div class="btn-row">
+            <button type="button" class="primary-btn ${uiState.notes.subMode === 'read' ? '' : 'secondary-btn'}" id="notesSubReadBtn">📖 筆記閱讀與搜尋</button>
+            <button type="button" class="${uiState.notes.subMode === 'vocab' ? 'primary-btn' : 'secondary-btn'}" id="notesSubVocabBtn">🔤 Vocabulary &amp; 短句特訓（睇英揀中／睇中打英）</button>
+          </div>
+          <span class="summary-chip">已累積答對詞彙／短句：${persisted.vocabStats.right} 次 · 待重練錯項：${persisted.vocabStats.wrongIds.length}</span>
+        </div>
+      </div>
+
+      ${uiState.notes.subMode === 'vocab' ? renderNotesVocabTrainer() : `
       <div class="card">
         <div class="filter-toolbar">
           <div class="search-box-wrap">
@@ -641,9 +765,340 @@
           ? `<div class="card"><p class="section-sub">找不到符合條件的筆記卡，試吓清除搜尋字眼或轉返「全部課次／全部標籤」。</p></div>`
           : filteredNotes.map(({ mod, note }) => renderSingleNoteCard(mod, note)).join('')
       }
+      `}
     `;
 
     bindNotesTabEvents();
+  }
+
+  // ---- PART 1 Notes Vocabulary & Short-Sentence Trainer Helpers ----
+  function getFilteredVocabPool() {
+    const v = uiState.notes.vocab;
+    return VOCAB_BANK.filter((item) => {
+      if (v.kindFilter !== 'all' && item.kind !== v.kindFilter) return false;
+      if (v.moduleFilter !== 'all' && item.moduleId !== v.moduleFilter) return false;
+      if (v.onlyWrong && !persisted.vocabStats.wrongIds.includes(item.id)) return false;
+      return true;
+    });
+  }
+
+  function buildVocabQueue(shuffleFlag) {
+    const pool = getFilteredVocabPool();
+    uiState.notes.vocab.queue = shuffleFlag ? shuffleArray(pool.map((x) => x.id)) : pool.map((x) => x.id);
+    uiState.notes.vocab.index = 0;
+    prepareVocabQuestionState();
+  }
+
+  function prepareVocabQuestionState() {
+    const v = uiState.notes.vocab;
+    const curId = v.queue[v.index];
+    const item = VOCAB_BANK.find((x) => x.id === curId) || null;
+    v.selectedOptionIdx = null;
+    v.userInput = '';
+    v.hintShown = false;
+    v.result = null;
+    v.lastPraise = '';
+
+    if (item && v.dir === 'en2zh') {
+      const sameKindDistractors = VOCAB_BANK.filter((x) => x.id !== item.id && x.kind === item.kind);
+      const fallbackDistractors = VOCAB_BANK.filter((x) => x.id !== item.id);
+      const distSource = sameKindDistractors.length >= 3 ? sameKindDistractors : fallbackDistractors;
+      const picks = shuffleArray(distSource).slice(0, 3);
+      v.options = shuffleArray([
+        { zh: item.zh, isCorrect: true },
+        ...picks.map((p) => ({ zh: p.zh, isCorrect: false }))
+      ]);
+    } else {
+      v.options = [];
+    }
+  }
+
+  function buildMaskedEnglishHint(text) {
+    return String(text || '')
+      .split(' ')
+      .map((w) => {
+        const clean = w.replace(/[^a-zA-Z0-9-]/g, '');
+        if (clean.length <= 2) return w;
+        return w[0] + '_'.repeat(Math.min(clean.length - 1, 5)) + w.slice(clean.length);
+      })
+      .join(' ');
+  }
+
+  function evaluateVocabZh2En(userRaw, item) {
+    const normUser = normalizeText(userRaw);
+    const normTarget = normalizeText(item.en);
+    const aliasExact = (item.aliases || []).some((a) => normalizeText(a) === normUser);
+
+    if (normUser && (normUser === normTarget || aliasExact)) {
+      return {
+        passed: true,
+        exact: true,
+        matchedWords: item.en.split(' '),
+        missedWords: [],
+        pct: 100
+      };
+    }
+
+    const rawWords = item.en.split(/\s+/).filter(Boolean);
+    const userTokens = normUser.split(' ').filter(Boolean);
+    const matchedWords = [];
+    const missedWords = [];
+
+    rawWords.forEach((rawW) => {
+      const cleanW = normalizeText(rawW);
+      if (!cleanW) return;
+      if (userTokens.includes(cleanW) || normUser.includes(cleanW)) {
+        matchedWords.push(rawW);
+      } else {
+        missedWords.push(rawW);
+      }
+    });
+
+    const pct = rawWords.length ? Math.round((matchedWords.length / rawWords.length) * 100) : 0;
+    const passThreshold = item.kind === 'sentence' ? 80 : 95;
+    return {
+      passed: pct >= passThreshold,
+      exact: false,
+      matchedWords,
+      missedWords,
+      pct
+    };
+  }
+
+  function renderNotesVocabTrainer() {
+    const v = uiState.notes.vocab;
+    const pool = getFilteredVocabPool();
+    if (!v.queue.length || !pool.some((x) => x.id === v.queue[v.index])) {
+      if (pool.length) {
+        v.queue = shuffleArray(pool.map((x) => x.id));
+        v.index = 0;
+        prepareVocabQuestionState();
+      }
+    }
+
+    const item = VOCAB_BANK.find((x) => x.id === v.queue[v.index]) || null;
+
+    return `
+      <div class="card">
+        <div class="builder-header-bar">
+          <div>
+            <h2 class="section-heading">🔤 Notes 詞彙與短句特訓</h2>
+            <p class="section-sub">嚴選自筆記核心難字與高頻短句！練「睇英文揀中文」快手認義，再練「睇中文輸入英文」確保寫得出！</p>
+          </div>
+          <div class="control-group">
+            <button type="button" class="pill-btn vocab-dir-btn ${v.dir === 'en2zh' ? 'active' : ''}" data-vdir="en2zh">🇬🇧 睇英文揀中文</button>
+            <button type="button" class="pill-btn vocab-dir-btn ${v.dir === 'zh2en' ? 'active' : ''}" data-vdir="zh2en">🇭🇰 睇中文輸入英文</button>
+          </div>
+        </div>
+
+        <div class="module-pills-row" style="margin-top:0.65rem">
+          <button type="button" class="tag-chip vocab-kind-btn ${v.kindFilter === 'all' ? 'active' : ''}" data-vkind="all">全部 (${VOCAB_BANK.length})</button>
+          <button type="button" class="tag-chip vocab-kind-btn ${v.kindFilter === 'vocab' ? 'active' : ''}" data-vkind="vocab">🔤 核心難字／專有名詞</button>
+          <button type="button" class="tag-chip vocab-kind-btn ${v.kindFilter === 'sentence' ? 'active' : ''}" data-vkind="sentence">💬 核心短句子</button>
+          <button type="button" class="tag-chip vocab-mod-btn ${v.moduleFilter === 'all' ? 'active' : ''}" data-vmod="all">全部板塊</button>
+          <button type="button" class="tag-chip vocab-mod-btn ${v.moduleFilter === 'module1' ? 'active' : ''}" data-vmod="module1">🧭 板塊一 L3–L6</button>
+          <button type="button" class="tag-chip vocab-mod-btn ${v.moduleFilter === 'module2' ? 'active' : ''}" data-vmod="module2">🌱 板塊二 L7–L8</button>
+          <button type="button" class="tag-chip vocab-mod-btn ${v.moduleFilter === 'module3' ? 'active' : ''}" data-vmod="module3">🤝 板塊三 L10</button>
+          <button type="button" class="tag-chip ${v.onlyWrong ? 'active' : ''}" id="vocabOnlyWrongBtn">🔥 只練答錯 (${persisted.vocabStats.wrongIds.length})</button>
+          <button type="button" class="tag-chip" id="vocabReshuffleBtn">🎲 重新洗牌</button>
+        </div>
+
+        ${
+          !item
+            ? `<div class="card-alt" style="margin-top:0.75rem"><p class="section-sub" style="margin:0">🎉 呢個篩選暫時無題目（可能答錯清單已經清零！），按上面「只練答錯」取消篩選或轉返「全部」。</p></div>`
+            : `
+          <div class="vocab-prompt-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.4rem">
+              <div class="note-meta-badges">
+                <span class="lecture-pill">${escHtml(item.lecture)}</span>
+                <span class="tag-chip">${item.kind === 'vocab' ? '🔤 核心難字／詞彙' : '💬 核心短句子'}</span>
+                <span class="tag-chip">第 ${v.index + 1} / ${v.queue.length} 題</span>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="mini-toggle-btn" id="vocabPrevBtn" ${v.queue.length <= 1 ? 'disabled' : ''}>⬅️ 上一題</button>
+                <button type="button" class="mini-toggle-btn" id="vocabNextBtn" ${v.queue.length <= 1 ? 'disabled' : ''}>下一題 ➡️</button>
+              </div>
+            </div>
+
+            ${
+              v.dir === 'en2zh'
+                ? `
+              <div class="vocab-prompt-text">${escHtml(item.en)}</div>
+              <p class="section-sub" style="margin:0.3rem 0 0">請選出最準確的繁體中文解釋：</p>
+              <div class="vocab-choice-grid">
+                ${v.options
+                  .map((opt, idx) => {
+                    let cls = '';
+                    if (v.selectedOptionIdx !== null) {
+                      if (opt.isCorrect) cls = 'is-correct';
+                      else if (idx === v.selectedOptionIdx) cls = 'is-wrong';
+                    }
+                    return `<button type="button" class="vocab-choice-btn ${cls}" data-optidx="${idx}" ${v.selectedOptionIdx !== null ? 'disabled' : ''}>${String.fromCharCode(65 + idx)}. ${escHtml(opt.zh)}</button>`;
+                  })
+                  .join('')}
+              </div>
+              ${
+                v.selectedOptionIdx !== null
+                  ? v.options[v.selectedOptionIdx]?.isCorrect
+                    ? `<div class="praise-callout">${escHtml(v.lastPraise)}</div>`
+                    : `<div class="zh-support-box"><strong>🔴 答錯咗！正確意思：</strong>${escHtml(item.zh)}</div>`
+                  : ''
+              }
+            `
+                : `
+              <div class="vocab-prompt-text">${escHtml(item.zh)}</div>
+              <p class="section-sub" style="margin:0.3rem 0 0">請輸入對應英文（提示：目標約 ${item.en.split(' ').length} 個英文字）：</p>
+              <div class="btn-row" style="margin:0.5rem 0">
+                <button type="button" class="secondary-btn" id="vocabZh2EnHintBtn">${v.hintShown ? '🙈 隱藏首字母提示' : '💡 提示首字母'}</button>
+              </div>
+              ${
+                v.hintShown
+                  ? `<div class="hint-box" style="margin-bottom:0.55rem"><strong>首字母骨架：</strong><code>${escHtml(buildMaskedEnglishHint(item.en))}</code></div>`
+                  : ''
+              }
+              <textarea id="vocabZh2EnInput" class="answer-textarea" rows="${item.kind === 'sentence' ? 3 : 2}" placeholder="Type exact English ${item.kind === 'vocab' ? 'term' : 'short sentence'} here...">${escHtml(v.userInput)}</textarea>
+              <div class="btn-row" style="margin-top:0.6rem">
+                <button type="button" class="primary-btn" id="vocabZh2EnCheckBtn">✅ 核對英文</button>
+                <button type="button" class="secondary-btn" id="vocabNextAfterCheckBtn">下一題 ➡️</button>
+              </div>
+              ${
+                v.result
+                  ? `<div style="margin-top:0.75rem">
+                      ${
+                        v.result.passed
+                          ? `<div class="praise-callout">${escHtml(v.lastPraise)}（吻合度 ${v.result.pct}%）</div>`
+                          : `<div class="zh-support-box"><strong>🔴 仲差少少（吻合度 ${v.result.pct}%）！睇下下面紅綠對比改返就得：</strong></div>`
+                      }
+                      <div class="keyword-diff-wrap" style="margin-top:0.5rem">
+                        ${v.result.matchedWords.map((w) => `<span class="status-badge badge-correct">🟢 ${escHtml(w)}</span>`).join('')}
+                        ${v.result.missedWords.map((w) => `<span class="status-badge badge-missing">🟠 漏／錯：${escHtml(w)}</span>`).join('')}
+                      </div>
+                      <div class="card-alt" style="margin-top:0.55rem">
+                        <div><strong>✅ 標準英文：</strong>${escHtml(item.en)}</div>
+                        <div style="font-size:var(--fs-sm);color:var(--text-muted);margin-top:0.2rem"><strong>中文意思：</strong>${escHtml(item.zh)}</div>
+                      </div>
+                    </div>`
+                  : ''
+              }
+            `
+            }
+          </div>`
+        }
+      </div>
+    `;
+  }
+
+  function bindVocabTrainerEvents() {
+    document.querySelectorAll('.vocab-dir-btn').forEach((b) =>
+      b.addEventListener('click', () => {
+        uiState.notes.vocab.dir = b.dataset.vdir;
+        prepareVocabQuestionState();
+        renderNotesTab();
+      })
+    );
+
+    document.querySelectorAll('.vocab-kind-btn').forEach((b) =>
+      b.addEventListener('click', () => {
+        uiState.notes.vocab.kindFilter = b.dataset.vkind;
+        buildVocabQueue(true);
+        renderNotesTab();
+      })
+    );
+
+    document.querySelectorAll('.vocab-mod-btn').forEach((b) =>
+      b.addEventListener('click', () => {
+        uiState.notes.vocab.moduleFilter = b.dataset.vmod;
+        buildVocabQueue(true);
+        renderNotesTab();
+      })
+    );
+
+    document.getElementById('vocabOnlyWrongBtn')?.addEventListener('click', () => {
+      uiState.notes.vocab.onlyWrong = !uiState.notes.vocab.onlyWrong;
+      buildVocabQueue(true);
+      renderNotesTab();
+    });
+
+    document.getElementById('vocabReshuffleBtn')?.addEventListener('click', () => {
+      buildVocabQueue(true);
+      renderNotesTab();
+      showToast('🎲 已重新隨機洗牌！');
+    });
+
+    const moveVocabIdx = (delta) => {
+      const v = uiState.notes.vocab;
+      if (!v.queue.length) return;
+      v.index = (v.index + delta + v.queue.length) % v.queue.length;
+      prepareVocabQuestionState();
+      renderNotesTab();
+    };
+
+    document.getElementById('vocabPrevBtn')?.addEventListener('click', () => moveVocabIdx(-1));
+    document.getElementById('vocabNextBtn')?.addEventListener('click', () => moveVocabIdx(1));
+    document.getElementById('vocabNextAfterCheckBtn')?.addEventListener('click', () => moveVocabIdx(1));
+
+    const v = uiState.notes.vocab;
+    const item = VOCAB_BANK.find((x) => x.id === v.queue[v.index]);
+    if (!item) return;
+
+    document.querySelectorAll('.vocab-choice-btn').forEach((b) =>
+      b.addEventListener('click', () => {
+        const idx = Number(b.dataset.optidx);
+        v.selectedOptionIdx = idx;
+        const chosen = v.options[idx];
+        if (chosen && chosen.isCorrect) {
+          persisted.vocabStats.right += 1;
+          persisted.vocabStats.wrongIds = persisted.vocabStats.wrongIds.filter((id) => id !== item.id);
+          const praise = getFreshCantonesePraise();
+          v.lastPraise = praise;
+          updateCoach('詞彙揀選過關！', praise);
+        } else {
+          if (!persisted.vocabStats.wrongIds.includes(item.id)) {
+            persisted.vocabStats.wrongIds.push(item.id);
+          }
+          updateCoach('詞彙錯題記錄', `記實：「${item.en}」解作「${item.zh}」，呢條已放入你嘅重溫錯項清單！`);
+        }
+        savePersistedState();
+        renderNotesTab();
+      })
+    );
+
+    document.getElementById('vocabZh2EnHintBtn')?.addEventListener('click', () => {
+      v.hintShown = !v.hintShown;
+      renderNotesTab();
+    });
+
+    const inp = document.getElementById('vocabZh2EnInput');
+    if (inp) {
+      inp.addEventListener('input', (e) => {
+        v.userInput = e.target.value;
+      });
+      inp.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+          e.preventDefault();
+          document.getElementById('vocabZh2EnCheckBtn')?.click();
+        }
+      });
+    }
+
+    document.getElementById('vocabZh2EnCheckBtn')?.addEventListener('click', () => {
+      const res = evaluateVocabZh2En(v.userInput, item);
+      v.result = res;
+      if (res.passed) {
+        persisted.vocabStats.right += 1;
+        persisted.vocabStats.wrongIds = persisted.vocabStats.wrongIds.filter((id) => id !== item.id);
+        const praise = getFreshCantonesePraise();
+        v.lastPraise = praise;
+        updateCoach('中翻英默寫過關！', praise);
+      } else {
+        if (!persisted.vocabStats.wrongIds.includes(item.id)) {
+          persisted.vocabStats.wrongIds.push(item.id);
+        }
+        updateCoach('中翻英微調', `命中 ${res.pct}%！留意橙色漏咗嘅字眼（${res.missedWords.slice(0, 4).join(', ')}），睇完標準英文再撳下一題！`);
+      }
+      savePersistedState();
+      renderNotesTab();
+    });
   }
 
   function renderSingleNoteCard(mod, note) {
@@ -732,6 +1187,20 @@
   }
 
   function bindNotesTabEvents() {
+    document.getElementById('notesSubReadBtn')?.addEventListener('click', () => {
+      uiState.notes.subMode = 'read';
+      renderNotesTab();
+    });
+    document.getElementById('notesSubVocabBtn')?.addEventListener('click', () => {
+      uiState.notes.subMode = 'vocab';
+      if (!uiState.notes.vocab.queue.length) buildVocabQueue(true);
+      renderNotesTab();
+    });
+
+    if (uiState.notes.subMode === 'vocab') {
+      bindVocabTrainerEvents();
+    }
+
     document.querySelectorAll('.sprint-day-cb').forEach((cb) => {
       cb.addEventListener('change', (e) => {
         persisted.sprintChecklist[e.target.dataset.day] = e.target.checked;
@@ -879,10 +1348,13 @@
     uiState.short.zhOpened = false;
     uiState.short.hintLevel = 0;
     uiState.short.stage1Result = null;
+    uiState.short.stage1Praise = '';
     uiState.short.stage2Text = '';
     uiState.short.stage2Result = null;
+    uiState.short.stage2Praise = '';
     uiState.short.stage3Text = '';
     uiState.short.stage3Result = null;
+    uiState.short.stage3Praise = '';
   }
 
   function renderShortTab() {
@@ -916,12 +1388,16 @@
           <button type="button" class="tag-chip ${uiState.short.filterConfusionOnly ? 'active' : ''}" id="shortConfusionFilterBtn">⚠️ 專攻易混淆題</button>
           <button type="button" class="tag-chip ${uiState.short.filterDueOnly ? 'active' : ''}" id="shortDueFilterBtn">🔥 只看錯題／12h待重溫</button>
           <button type="button" class="tag-chip" id="shortShufflePickBtn">🎲 隨機抽題</button>
+          <button type="button" class="tag-chip ${uiState.short.sidebarCollapsed ? 'active' : ''}" id="shortToggleSidebarTopBtn">${uiState.short.sidebarCollapsed ? `📋 展開題目清單 (${list.length}題)` : '📂 收起題目清單'}</button>
         </div>
       </div>
 
-      <div class="drill-layout">
+      <div class="drill-layout ${uiState.short.sidebarCollapsed ? 'sidebar-collapsed' : ''}">
         <aside class="drill-sidebar" aria-label="短答題目清單">
-          <div style="font-weight:800;margin-bottom:0.55rem">題目清單（${list.length} 題）</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.55rem">
+            <span style="font-weight:800">題目清單（${list.length} 題）</span>
+            <button type="button" class="mini-toggle-btn" id="shortCollapseSidebarBtn">📂 收起</button>
+          </div>
           ${
             list.length === 0
               ? '<div class="section-sub">目前篩選無題目，按上面「全部板塊」重設。</div>'
@@ -944,7 +1420,7 @@
         </aside>
 
         <div>
-          ${current ? renderShortQuestionCard(current) : ''}
+          ${current ? renderShortQuestionCard(current, list) : ''}
         </div>
       </div>
     `;
@@ -952,12 +1428,27 @@
     bindShortTabEvents(current, list);
   }
 
-  function renderShortQuestionCard(drill) {
+  function renderShortQuestionCard(drill, list) {
     const rec = persisted.records[drill.id];
     const isExam = uiState.short.mode === 'exam';
+    const curIdx = (list || []).findIndex((d) => d.id === drill.id);
+    const totalCount = (list || []).length;
 
     return `
       <div class="card">
+        <div class="short-top-strip">
+          <div class="btn-row">
+            <button type="button" class="mini-toggle-btn" id="shortToggleSidebarCardBtn">
+              ${uiState.short.sidebarCollapsed ? `📋 展開題目清單 (${totalCount} 題)` : '📂 收起左側清單（全寬作答）'}
+            </button>
+            <span class="summary-chip">第 ${curIdx >= 0 ? curIdx + 1 : 1} / ${totalCount} 題</span>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="mini-toggle-btn" id="shortPrevBtn" ${totalCount <= 1 ? 'disabled' : ''}>⬅️ 上一題</button>
+            <button type="button" class="mini-toggle-btn" id="shortNextBtn" ${totalCount <= 1 ? 'disabled' : ''}>下一題 ➡️</button>
+          </div>
+        </div>
+
         <div class="note-card-top">
           <div>
             <div class="note-meta-badges">
@@ -1075,7 +1566,7 @@
             ? `<div style="margin-top:0.85rem">
                 ${
                   res.allCorrect
-                    ? '<div class="status-badge badge-correct">🟢 全中！架構與次序 100% 準確，可以挑戰 Stage 2 默寫關鍵字！</div>'
+                    ? `<div class="praise-callout">${escHtml(uiState.short.stage1Praise || '🟢 全中！架構與次序 100% 準確，可以挑戰 Stage 2 默寫關鍵字！')}</div>`
                     : `<div class="status-badge badge-sequence">🟣 次序或配對有誤（${res.correctCount}/${s1.correctOrder.length} 位啱）。下面列出正確順序：</div>
                        <ol style="margin:0.45rem 0 0;padding-left:1.3rem;font-size:var(--fs-sm);font-weight:700">
                          ${s1.correctOrder.map((c) => `<li>${escHtml(c)}</li>`).join('')}
@@ -1137,6 +1628,7 @@
         ${
           res
             ? `<div style="margin-top:0.85rem">
+                ${uiState.short.stage2Praise && res.missing.length === 0 && res.confusions.length === 0 ? `<div class="praise-callout" style="margin-bottom:0.55rem">${escHtml(uiState.short.stage2Praise)}</div>` : ''}
                 <div class="keyword-diff-wrap">
                   ${res.matched.map((w) => `<span class="status-badge badge-correct">🟢 正確關鍵字：${escHtml(w)}</span>`).join('')}
                   ${res.missing.map((w) => `<span class="status-badge badge-missing">🟠 遺漏關鍵字：${escHtml(w)}</span>`).join('')}
@@ -1206,6 +1698,7 @@
 
     return `
       <div style="margin-top:0.9rem">
+        ${uiState.short.stage3Praise ? `<div class="praise-callout" style="margin-bottom:0.65rem">${escHtml(uiState.short.stage3Praise)}</div>` : ''}
         <div class="btn-row" style="margin-bottom:0.55rem">
           ${getRecordStatusBadgeHtml(rec)}
           <span class="status-badge badge-correct">🟢 命中關鍵字 ${res.matched.length}/${res.matched.length + res.missing.length}</span>
@@ -1328,6 +1821,24 @@
       updateCoach('隨機抽題成功', `今題抽中 ${pick.lecture}（${pick.category}），唔好急住睇中文，試吓靠英文關鍵字頂住先！`);
     });
 
+    const toggleSidebar = () => {
+      uiState.short.sidebarCollapsed = !uiState.short.sidebarCollapsed;
+      renderShortTab();
+    };
+    document.getElementById('shortToggleSidebarTopBtn')?.addEventListener('click', toggleSidebar);
+    document.getElementById('shortCollapseSidebarBtn')?.addEventListener('click', toggleSidebar);
+    document.getElementById('shortToggleSidebarCardBtn')?.addEventListener('click', toggleSidebar);
+
+    const stepShortQuestion = (delta) => {
+      if (!list.length) return;
+      const idx = list.findIndex((d) => d.id === (drill && drill.id));
+      const nextIdx = ((idx >= 0 ? idx : 0) + delta + list.length) % list.length;
+      initShortDrillSession(list[nextIdx]);
+      renderShortTab();
+    };
+    document.getElementById('shortPrevBtn')?.addEventListener('click', () => stepShortQuestion(-1));
+    document.getElementById('shortNextBtn')?.addEventListener('click', () => stepShortQuestion(1));
+
     document.querySelectorAll('.drill-list-item').forEach((b) =>
       b.addEventListener('click', () => {
         const picked = getShortDrillById(b.dataset.id);
@@ -1434,7 +1945,9 @@
           `Stage 1 中咗 ${correctCount}/${correctOrder.length} 位。特別留意紫色標示「次序錯誤」嗰幾格——呢科考步驟同 EPS 順位極嚴格，記實正確位置再去 Stage 2！`
         );
       } else {
-        updateCoach('Stage 1 全中！', '架構同次序已經鎖實，即刻㩒 Stage 2 試吓自己親手默寫啲英文關鍵字出嚟！');
+        const praise = getFreshCantonesePraise();
+        uiState.short.stage1Praise = praise;
+        updateCoach('Stage 1 全中！', `${praise} 即刻㩒 Stage 2 默寫英文關鍵字！`);
       }
       renderShortTab();
     });
@@ -1479,7 +1992,9 @@
           }。${evalRes.confusions.length ? '留意下面黃色「概念混淆提醒」，唔好被相近字眼陰到！' : ''}`
         );
       } else {
-        updateCoach('Stage 2 關鍵字全中！', '齊晒得分字眼！依家去 Stage 3 寫成完整英文答案，順便練習考場句子連貫度！');
+        const praise = getFreshCantonesePraise();
+        uiState.short.stage2Praise = praise;
+        updateCoach('Stage 2 關鍵字全中！', `${praise} 依家去 Stage 3 寫成完整英文答案！`);
       }
       renderShortTab();
     });
@@ -1562,13 +2077,16 @@
       });
 
       uiState.short.stage3Result = { ...evalRes, missingEvidence };
+      uiState.short.stage3Praise = '';
 
       if (rec.lastStatus === 'exam_ready') {
+        const praise = getFreshCantonesePraise();
+        uiState.short.stage3Praise = praise;
         updateCoach(
           '🌟 純英文過關！',
-          `勁呀！你喺完全無用中文支援同提示之下，一次過寫中 ${evalRes.matched.length}/${reqs.length} 個核心關鍵字${
-            drill.stage3.mustIncludeEvidence ? '兼有齊案例證據' : ''
-          }！呢題已列入「1日後總複習」，你可以直接試下一題！`
+          `${praise}（零提示＋零中文寫中 ${evalRes.matched.length}/${reqs.length} 個核心字${
+            drill.stage3.mustIncludeEvidence ? '＋案例證據' : ''
+          }，已列入 1 日後總複習！）`
         );
       } else if (rec.lastStatus === 'redo_12h_en') {
         updateCoach(
@@ -2402,7 +2920,7 @@
         updateCoach(
           'EPS 7 級順位核對',
           allOk
-            ? '🔥 EPS 1 到 7 級完全精準！記住：Rank 1 保護生命 永遠壓倒 Rank 3 保密同 Rank 6 自主權！'
+            ? `${getFreshCantonesePraise()}（EPS 1 到 7 級完全精準！記住 Rank 1 保護生命永遠壓倒 Rank 3 保密同 Rank 6 自主權！）`
             : '🟣 EPS 次序錯咗！記實口訣：「1生命 → 2公義 → 3保密 → 4誠實 → 5忠誠 → 6自主 → 7行善」，快修正紫色格仔！'
         );
         renderLongTab();
@@ -2628,6 +3146,9 @@
         buckets: passed ? [] : ['sequence_knowledge'],
         draftSnapshot: JSON.parse(JSON.stringify(draft))
       });
+      if (passed) {
+        updateCoach('長題達標過關！', getFreshCantonesePraise());
+      }
       showToast(passed ? '✅ 已依自評分數更新複習進度！' : '🔥 已安排本長題進入待重溫隊列！');
       renderLongTab();
     });
