@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-HK" data-theme="kirby" data-font="md">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>DSS10149 ISW 期末考 5–7 日衝刺工作台 | Introduction to Social Work</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="font-md">
+  <!-- Decorative pure-CSS/SVG floating background layer -->
+  <div class="bg-decorations" aria-hidden="true">
+    <span class="bg-orb orb-1"></span>
+    <span class="bg-orb orb-2"></span>
+    <span class="bg-orb orb-3"></span>
+  </div>
+
+  <!-- Top Sticky Header -->
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="brand-area">
+        <div class="mascot-badge" id="headerMascot" aria-hidden="true"></div>
+        <div class="brand-text">
+          <div class="brand-kicker">DSS10149 · Introduction to Social Work</div>
+          <h1 class="brand-title">ISW 期末考 5–7 日衝刺王</h1>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <!-- Font size switcher -->
+        <div class="control-group" role="group" aria-label="字體大小切換">
+          <span class="control-label">字體</span>
+          <button type="button" class="pill-btn font-btn" data-font="sm">S</button>
+          <button type="button" class="pill-btn font-btn active" data-font="md">M</button>
+          <button type="button" class="pill-btn font-btn" data-font="lg">L</button>
+        </div>
+
+        <!-- Theme switcher -->
+        <div class="control-group" role="group" aria-label="主題風格切換">
+          <button type="button" class="pill-btn theme-btn active" data-theme="kirby">⭐ 星之卡比</button>
+          <button type="button" class="pill-btn theme-btn" data-theme="pikachu">⚡ 比卡超</button>
+          <button type="button" class="pill-btn theme-btn" data-theme="night">🌙 星夜護眼</button>
+        </div>
+
+        <!-- JSON Backup modal trigger -->
+        <button type="button" class="pill-btn backup-trigger-btn" id="openBackupBtn" title="匯出／匯入溫習紀錄">
+          💾 備份紀錄
+        </button>
+      </div>
+    </div>
+
+    <!-- Primary 4-Tab Navigation + Sprint Mini Status -->
+    <nav class="main-nav" aria-label="主要學習分頁">
+      <div class="nav-tabs" role="tablist">
+        <button type="button" class="nav-tab active" data-tab="notes" role="tab" aria-selected="true">
+          <span class="tab-icon">📖</span>
+          <span class="tab-text">Notes &amp; 5日衝刺</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="short" role="tab" aria-selected="false">
+          <span class="tab-icon">⚡</span>
+          <span class="tab-text">短答精準背誦機</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="long" role="tab" aria-selected="false">
+          <span class="tab-icon">🏛️</span>
+          <span class="tab-text">三大長題建構器</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="dashboard" role="tab" aria-selected="false">
+          <span class="tab-icon">📊</span>
+          <span class="tab-text">錯題本 &amp; 衝刺儀表板</span>
+          <span class="nav-badge hidden" id="dueBadgeCount">0</span>
+        </button>
+      </div>
+
+      <div class="sprint-pill-summary" id="headerSprintSummary">
+        <span class="summary-chip" id="headerDuePill">待重溫：0</span>
+        <span class="summary-chip" id="headerMasteryPill">純英過關：0</span>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Contextual Cantonese Coach Banner -->
+  <section class="coach-banner-wrap" aria-live="polite">
+    <div class="coach-banner" id="coachBanner">
+      <div class="coach-avatar" id="coachMascot" aria-hidden="true"></div>
+      <div class="coach-copy">
+        <div class="coach-tag" id="coachTag">衝刺教練 · 實戰模式</div>
+        <p class="coach-message" id="coachMessage">
+          準備好未？呢科 3 小時筆試全部用英文考短答同長題，冇 MC 靠撞！跟我用 5 日逐個板塊鎖實關鍵字同次序，一定穩過關！
+        </p>
+      </div>
+      <button type="button" class="coach-action-btn hidden" id="coachQuickActionBtn"></button>
+    </div>
+  </section>
+
+  <!-- Main Workspace -->
+  <main class="main-container">
+    <!-- TAB 1: Notes & 5-Day Sprint Map -->
+    <section id="tab-notes" class="tab-panel active" role="tabpanel"></section>
+
+    <!-- TAB 2: Short Q & Recall Drill -->
+    <section id="tab-short" class="tab-panel" role="tabpanel"></section>
+
+    <!-- TAB 3: Long Q Exam Builders -->
+    <section id="tab-long" class="tab-panel" role="tabpanel"></section>
+
+    <!-- TAB 4: Error Log & Sprint Dashboard -->
+    <section id="tab-dashboard" class="tab-panel" role="tabpanel"></section>
+  </main>
+
+  <!-- Backup / Import Modal -->
+  <div class="modal-backdrop hidden" id="backupModal" role="dialog" aria-modal="true" aria-labelledby="backupModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="backupModalTitle">💾 溫習紀錄備份與轉移（支援換機／GitHub Pages／本地打開）</h2>
+        <button type="button" class="close-modal-btn" id="closeBackupBtn" aria-label="關閉視窗">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-hint">
+          所有進度會自動儲存在瀏覽器 <code>localStorage</code>。如果要在平板、手機與電腦之間同步紀錄，可匯出 JSON 檔案或複製 JSON 內容貼上匯入。
+        </p>
+        <div class="modal-btn-row">
+          <button type="button" class="primary-btn" id="exportJsonBtn">⬇️ 下載 JSON 備份檔</button>
+          <button type="button" class="secondary-btn" id="copyJsonBtn">📋 複製 JSON 到剪貼簿</button>
+          <label class="secondary-btn file-label">
+            ⬆️ 選擇 JSON 檔匯入
+            <input type="file" id="importJsonFile" accept=".json,application/json" hidden />
+          </label>
+        </div>
+        <label class="field-label" for="backupTextarea">或直接貼上 JSON 備份文字再按「匯入文字」：</label>
+        <textarea id="backupTextarea" class="code-textarea" rows="6" placeholder='{"version":1,"records":...}'></textarea>
+        <div class="modal-footer-actions">
+          <button type="button" class="primary-btn" id="importJsonTextBtn">✅ 匯入貼上文字</button>
+          <button type="button" class="danger-outline-btn" id="resetAllDataBtn">🗑️ 清空所有本地紀錄</button>
+        </div>
+        <div class="modal-status-msg hidden" id="backupStatusMsg"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="toastMsg" role="status" aria-live="polite"></div>
+
+  <!-- Zero-CORS script loading of modular banks -->
+  <script src="data/module1_ethics.js"></script>
+  <script src="data/module2_assessment.js"></script>
+  <script src="data/module3_helping.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
